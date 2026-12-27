@@ -748,7 +748,7 @@ ebpf-aggregation/
 
 ---
 
-## 8. Ethics & Intended Use
+## 8. Ethics and Intended Use
 
 This repository is intended **strictly for systems research and performance engineering**: to characterise the cost of AllReduce gradient aggregation across execution contexts and to determine how much of the benefit of specialised hardware can be recovered on commodity Linux. The techniques are documented patterns already present in the public literature — SwitchML and ALEPH — and do not introduce novel attack vectors.
 
