@@ -758,8 +758,6 @@ This repository is intended **strictly for systems research and performance engi
 - networks you do not own or administer;
 - any context where attaching XDP programs violates local policy or regulatory constraints.
 
-The eBPF programs in the aggregator’s eBPF directory require `CAP_BPF` and `CAP_NET_ADMIN`. They attach only to the loopback interface in the shipped configuration. If you fork this repository, preserve the [§8 Ethics & Intended Use](#8-ethics--intended-use) section verbatim.
-
 If you use this code, please cite the underlying research — SwitchML and ALEPH — and note that the latency-minimisation objective is a proxy for system efficiency, **not** a goal in itself.
 
 ---
