@@ -14,7 +14,7 @@
 
 ## Abstract
 
-This repository studies the latency and CPU cost of AllReduce gradient aggregation in distributed machine learning under three execution contexts: a standard userspace daemon (baseline, comparable to NCCL/Gloo/Horovod), an eBPF/XDP kernel-bypass program (experimental treatment, comparable to ALEPH), and an echo server (control). The work is positioned as systems research: it characterises the cost of kernel-to-userspace transitions, per-packet overhead, and payload-bandwidth limits, and operationalises them as a controlled, one-factor-at-a-time ablation across eleven configurations. The repository contributes (i) a compact wire protocol implemented identically in Python, C, and BPF, (ii) a full ablation harness with two controls (XDP_PASS and UDP echo), (iii) a reproducible measurement protocol spanning payload size, packet size, and worker count, and (iv) a documented cost model that places eBPF on the spectrum between commodity userspace aggregation and specialised SmartNIC offload. The central question is whether commodity Linux software can recover a meaningful fraction of the benefit of in-network aggregation (SwitchML, ALEPH) without specialised hardware.
+This repository studies the latency and CPU cost of AllReduce gradient aggregation in distributed machine learning under three execution contexts: a standard userspace daemon (baseline, comparable to NCCL/Gloo/Horovod), an eBPF/XDP kernel-bypass program (experimental treatment, comparable to ALEPH), and an echo server (control). The work is positioned as systems research: it characterises the cost of kernel-to-userspace transitions, per-packet overhead, and payload-bandwidth limits, and operationalises them as a controlled, one-factor-at-a-time ablation across eleven configurations. 
 
 ---
 
@@ -121,6 +121,7 @@ The intuition is therefore: if a userspace aggregator costs roughly 40 µs per s
 
 ### 1.3 Contributions
 
+The repository contributes:
 1. A compact, cross-language wire protocol implemented identically in Python, C, and BPF, so any measured difference is attributable solely to execution location.
 2. A full ablation harness with eleven configurations and two controls — XDP_PASS and UDP echo — covering execution context, packet size, and worker count.
 3. A reproducible measurement protocol with trimmed mean, p95, and CPU utilisation reporting across payload sizes from 64 B to 1 MB.
